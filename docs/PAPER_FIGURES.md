@@ -66,6 +66,31 @@ CUDA_VISIBLE_DEVICES= $PY -m pytest tests/test_paper_figures.py -q
 | numbers in the text | `aggregates` | `aggregates/E2_aggregates.csv` (leave-one-publication-out, micro and macro, with both majority baselines), `aggregates/E4_ema_gains.csv` (paired F17 − F12 accuracy gain, mean over seeds 42–44, building-cluster bootstrap 95 % interval), `aggregates/E1_model_differences.csv` (paired accuracy difference of each Phase 2 model from XGBoost, same bootstrap) | E2, E4, E1 and E10 prediction files |
 | `fig:pipeline`, `fig:transfer_strategy`, `tab:datasets`, `tab:hyperparameters`, `tab:residual_votes` | — | — | drawn or written by hand; no data to regenerate |
 
+## Floats of the submitted article
+
+The labels above are those of the figure package. In the submitted article the floats are numbered as follows:
+
+| Article float | Built from |
+|---|---|
+| Figure 1 (pipeline) | drawing; no data |
+| Figure 2 (vote distributions) | item `distributions` |
+| Table 1 (datasets) | files of `Data/` |
+| Table 2 (Phase 1) | `table_phase1_haghirad.csv`, `table_phase1_highcap.csv` |
+| Table 3 (Phase 2) | `table_phase2_indomain.csv` |
+| Figure 3 (confusion matrices) | `confusion_matrices/{target}__XGBoost_confusion_matrix.pdf` |
+| Figure 4 (heat-balance models) | `analysis/article_figures.py` on `table_heat_balance_indices.csv` and `table_phase2_indomain.csv` |
+| Figure 5 (feature importance) | `feature_importance/feature_importance_heatmap.pdf` |
+| Figure 6 (zero-shot transfer) | `analysis/article_figures.py` on `table_phase3_zero_shot.csv` |
+| Table 4 (local adaptation) | `table_phase3_adaptive.csv` |
+| Figure 7 (accuracy and vote agreement) | `nn_agreement_vs_accuracy.pdf` |
+| Table S1 (hyperparameters) | `config.yaml` |
+| Table S2 (examples of twin votes) | `analysis/twin_vote_examples.py` |
+| Table S3 (heat-balance models) | `table_heat_balance_indices.csv` |
+| Table S4 (zero-shot transfer) | `table_phase3_zero_shot.csv` |
+| Table S5 (vote agreement) | `table_nn_disagreement.csv` |
+
+The bar charts of the figure package (`*_bars.pdf`) are not used in the article.
+
 ## Aggregate tables
 
 Item `aggregates` recomputes, with `revision_stats`, from the hash-verified prediction files:

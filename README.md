@@ -1,7 +1,7 @@
 # Thermal Comfort Benchmark
 
-Code, data and fixed splits behind the paper *A Multi-Dataset Benchmark for Indoor Thermal Comfort
-Prediction* (Building and Environment, submitted). It predicts three occupant votes from indoor, personal
+Code, data and fixed splits behind the article *Algorithm or information? Diagnosing the limits of indoor
+thermal comfort prediction on multi-dataset benchmarks* (Building and Environment, submitted). It predicts three occupant votes from indoor, personal
 and outdoor variables:
 
 - **TSV-7**: thermal sensation vote, 7 classes (−3 … +3), column `thermal_sensation`;
@@ -16,9 +16,9 @@ SHA-256 of every output; the run index `manifest.json` of a run directory lists 
 Two variables are used below:
 
 - `REF`: the recorded run (directory `rerun_2026-10-XX_v2/` for E1, E2, E4, E7, E7b and E10, and
-  `rerun_2026-10-XX_v2_release/` for E6 and E9b, rerun with the code of this release), distributed
-  separately as an archive whose link and DOI are given on the Releases page of this repository. Nothing below requires it: the SHA-256 of every recorded output
-  are tracked in `reference/expected_outputs_sha256.csv`;
+  `rerun_2026-10-XX_v2_release/` for E6 and E9b, rerun with the code of this release). It is not part
+  of this repository. Nothing below requires it, except the regeneration of the figures from the recorded
+  run: the SHA-256 of every recorded output is tracked in `reference/expected_outputs_sha256.csv`;
 - `REPRO`: your own run directory, for example `REPRO=rerun_reproduction` (`rerun_*/` is git-ignored).
 
 Contents:
@@ -35,20 +35,21 @@ Contents:
 
 ## What reproduces what
 
-| Paper part | Experiment (`run_revision.py` subcommand) | Output folder of a run | Paper floats (labels) |
+| Paper part | Experiment (`run_revision.py` subcommand) | Output folder of a run | Floats of the article |
 |---|---|---|---|
-| Phase 1: reproduction of Haghirad et al. (2024) on ASHRAE-2018 (2018 v2 release), Random Forest, 12 features | pinned grid, not rerun (see [Phase 1](#phase-1-reproduction-grid-pinned)) | `results/phase1/` (in this repository) | Figure_Table3 + `tab:phase1_haghirad`, Figure_Table4 + `tab:phase1_highcap` |
-| Phase 2: in-domain models on ASHRAE-2022 (RF, XGBoost, SVM, ANN, FT-Transformer; 17 features) | `e1` | `E1_phase2/` | Figure_Table5 + `tab:phase2_indomain`, `fig:{tsv7,tsv3,tpv}_confusion_matrices`, `fig:feature_importance` |
-| Phase 2: hybrids FTT+RF and FTT+XGBoost (heads on the FT-Transformer embeddings) | `e10` | `E10_hybrids/` | rows of `tab:phase2_indomain`, Figure_Table5 and `fig:nn_agreement_vs_accuracy` |
-| Phase 2: heat-balance models PMV and aPMV | `e7` | `E7_pmv/` | Figure_Table6 + `tab:heat_balance_indices` |
-| Phase 2: SET, PET (as PTS_SET, PTS_PET) and ePMV | `e7b` | `E7b_indices/` | Figure_Table6 + `tab:heat_balance_indices` |
+| Phase 1: reproduction of Haghirad et al. (2024) on ASHRAE-2018 (2018 v2 release), Random Forest, 12 features | pinned grid, not rerun (see [Phase 1](#phase-1-reproduction-grid-pinned)) | `results/phase1/` (in this repository) | Table 2 |
+| Phase 2: in-domain models on ASHRAE-2022 (RF, XGBoost, SVM, ANN, FT-Transformer; 17 features) | `e1` | `E1_phase2/` | Table 3, Figure 3 (confusion matrices of XGBoost), Figure 5 (feature importance) |
+| Phase 2: hybrids FTT+RF and FTT+XGBoost (heads on the FT-Transformer embeddings) | `e10` | `E10_hybrids/` | rows of Table 3, bars of Figure 7 |
+| Phase 2: heat-balance models PMV and aPMV | `e7` | `E7_pmv/` | Figure 4, Table S3 |
+| Phase 2: SET, PET (as PTS_SET, PTS_PET) and ePMV | `e7b` | `E7b_indices/` | Figure 4, Table S3 |
 | Phase 2: leave-one-publication-out evaluation | `e2` | `E2_lopo/` | numbers in the text (`aggregates/E2_aggregates.csv`) |
 | Phase 2: contribution of the five outdoor running-mean (EMA) features | `e4` | `E4_ema/` | numbers in the text (`aggregates/E4_ema_gains.csv`) |
-| Phase 3: transfer to the French cohorts (zero-shot, local retraining of RF / XGBoost, FTT head-only and full fine-tuning; 20/80 and 80/20 regimes) | `e6` | `E6_phase3/` | Figure_Table7 + `tab:phase3_direct`, `tab:phase3_adaptive` |
-| Nearest-neighbour analysis (primary 1-NN, Case B, Case C, each beside its chance reference) | `e9b` | `E9b_nn_cases/` | `tab:nn_disagreement`, `fig:nn_agreement_vs_accuracy` |
-| Class distributions of the cohorts | (inputs only) | — | `fig:distributions` |
+| Phase 3: transfer to the French cohorts (zero-shot, local retraining of RF / XGBoost, FTT head-only and full fine-tuning; 20/80 and 80/20 regimes) | `e6` | `E6_phase3/` | Figure 6 and Table S4 (zero-shot), Table 4 (local adaptation) |
+| Nearest-neighbour analysis (primary 1-NN, Case B, Case C, each beside its chance reference) | `e9b` | `E9b_nn_cases/` | Table S5, Table S2 (examples), lines of Figure 7 |
+| Class distributions of the cohorts | (inputs only) | — | Figure 2 |
 
-`docs/PAPER_FIGURES.md` maps every float to its output files and source columns. Only the experiments of
+Figure 1 (pipeline) is a drawing, Table 1 is computed from the files of `Data/`, and Table S1 lists the
+hyperparameters of `config.yaml`. `docs/PAPER_FIGURES.md` maps every float to its output files and source columns. Only the experiments of
 this table are part of the paper; `reference/expected_outputs_sha256.csv` lists their recorded outputs.
 
 ## Data
@@ -280,6 +281,20 @@ CUDA_VISIBLE_DEVICES= MPLBACKEND=Agg $PY -m analysis.paper_figures --run_dir $RE
 
 Options and the float-by-float mapping: `docs/PAPER_FIGURES.md`.
 
+Two floats of the article are drawn from this figure package by a separate script, and one table lists
+examples taken from the cohort:
+
+```bash
+$PY analysis/article_figures.py --figures <figure package> --out <new directory>   # Figures 4 and 6
+$PY analysis/twin_vote_examples.py                                                 # groups of Table S2
+```
+
+- `article_figures.py` reads `table_heat_balance_indices.csv`, `table_phase2_indomain.csv` and
+  `table_phase3_zero_shot.csv` of the figure package and writes one PDF per panel (accuracy and macro-F1),
+  with `plotted_values.csv`; it trains nothing.
+- `twin_vote_examples.py` prints the 22 groups of ASHRAE-2022 votes with identical values on the 12
+  variables (47 votes); Table S2 shows five of the groups whose votes differ.
+
 ## Quick identity check on a CPU
 
 These checks need no GPU and no recorded run: the reference SHA-256 are tracked in
@@ -303,7 +318,7 @@ clone, with a new run directory.
 
    `--match __RF__` keeps the RF prediction files only (the metric and aggregate files of E2 mix both models).
 
-3. **Figures and tables** (needs `REF`): the command of the previous section, then
+3. **Figures and tables** (needs the recorded run `REF`, or your own complete run): the command of the previous section, then
    `$PY reference/compare_outputs.py --figures <new directory>`.
 
 How the reference file is read (`reference/compare_outputs.py`):
