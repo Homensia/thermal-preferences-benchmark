@@ -354,7 +354,7 @@ the tests that need XGBoost multi-class fits or a CUDA device are skipped (`-rs`
 
 ## Citation and licence
 
-Citation: the article is under review at *Building and Environment*; its reference will be added here on publication. Until then, cite this repository (authors: Molka Grayaa, Damien Bouchabou, Bassam Moujalled).
+Citation: the article is under review at *Building and Environment*; its reference will be added here on publication. Until then, cite this repository (authors: Damien Bouchabou, Molka Grayaa, Bassam Moujalled).
 
 Licence: the code is under the MIT licence (`LICENSE`). The French cohorts and the recorded results are under
 CC BY 4.0; the ASHRAE database files keep the CC0 1.0 licence of their source records (`DATA_LICENSE.md`).
