@@ -1,7 +1,7 @@
 # Thermal Comfort Benchmark
 
-Code, data and fixed splits behind the article *Algorithm or information? Diagnosing the limits of indoor
-thermal comfort prediction on multi-dataset benchmarks* (Building and Environment, submitted). It predicts three occupant votes from indoor, personal
+Code, data and fixed splits behind the article *Algorithm or information? Diagnosing the limits of
+data-driven indoor thermal comfort prediction on multi-dataset benchmarks* (Building and Environment, submitted). It predicts three occupant votes from indoor, personal
 and outdoor variables:
 
 - **TSV-7**: thermal sensation vote, 7 classes (−3 … +3), column `thermal_sensation`;
